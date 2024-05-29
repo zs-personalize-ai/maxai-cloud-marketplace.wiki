@@ -1,4 +1,4 @@
-# Welcome to maxai agents wiki
+# Welcome to Maxai Agents wiki
 
 
 
@@ -41,6 +41,10 @@ A Helm chart for Kubernetes
 | global.aws.images.ui.pullPolicy | string | `"Always"` |  |
 | global.aws.images.ui.registry | string | `"709825985650.dkr.ecr.us-east-1.amazonaws.com/zs-personalize-ai"` |  |
 | global.aws.images.ui.tag | string | `"v1"` |  |
+| spec.registry | object | `{}` |  |
+| spec.securityContext | object | `{}` |  |
+| spec.securityContexts | object | `{}` |  |
+| spec.nodeSelector | object | `{}` |  |
 
 ## Operator parameters
 
@@ -190,6 +194,11 @@ A Helm chart for Kubernetes
 | spec.backend.topologySpreadConstraints | list | `[]` |  |
 | spec.backend.volumeMounts.enabled | bool | `false` |  |
 | spec.backend.volumes | list | `[]` |  |
+
+## MaxAiParser parameters
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | spec.maxaiparser.affinity | list | `[]` |  |
 | spec.maxaiparser.annotations | object | `{}` |  |
 | spec.maxaiparser.configMap.data."tika-config.xml" | string | `"tikaConf: |\n  <properties>\n    <server>\n      <params>\n        <taskTimeoutMillis>1000000</taskTimeoutMillis>\n      </params>\n    </server>\n  </properties>\n"` |  |
@@ -249,7 +258,11 @@ A Helm chart for Kubernetes
 | spec.maxaiparser.startupProbe.timeoutSeconds | int | `20` |  |
 | spec.maxaiparser.tolerations | list | `[]` |  |
 | spec.maxaiparser.topologySpreadConstraints | list | `[]` |  |
-| spec.nodeSelector | object | `{}` |  |
+
+
+## Postgresql Parameters
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | spec.postgresql.auth.database | string | `"maxaiagent"` |  |
 | spec.postgresql.auth.existingSecret | string | `nil` |  |
 | spec.postgresql.auth.password | string | `"maxaiagent"` |  |
@@ -262,6 +275,10 @@ A Helm chart for Kubernetes
 | spec.postgresql.global.postgresql.auth.password | string | `"maxaiagent"` |  |
 | spec.postgresql.global.postgresql.auth.postgresPassword | string | `"maxaiagent"` |  |
 | spec.postgresql.global.postgresql.auth.username | string | `"maxaiagent"` |  |
+
+## Redis Parameters
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | spec.redis.auth.enabled | bool | `true` |  |
 | spec.redis.auth.existingSecret | string | `""` |  |
 | spec.redis.auth.existingSecretPasswordKey | string | `""` |  |
@@ -271,9 +288,11 @@ A Helm chart for Kubernetes
 | spec.redis.enabled | bool | `false` |  |
 | spec.redis.global.imagePullSecrets[0] | string | `"maxai-repo-secret"` |  |
 | spec.redis.replica.replicaCount | int | `1` |  |
-| spec.registry | object | `{}` |  |
-| spec.securityContext | object | `{}` |  |
-| spec.securityContexts | object | `{}` |  |
+
+
+## UI Parameters
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | spec.ui.affinity | list | `[]` |  |
 | spec.ui.annotations | object | `{}` |  |
 | spec.ui.args | list | `[]` |  |
@@ -337,6 +356,3 @@ A Helm chart for Kubernetes
 | spec.ui.startupProbe.timeoutSeconds | int | `20` |  |
 | spec.ui.tolerations | list | `[]` |  |
 | spec.ui.topologySpreadConstraints | list | `[]` |  |
-
-
-
