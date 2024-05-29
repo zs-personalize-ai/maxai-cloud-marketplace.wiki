@@ -45,6 +45,7 @@ A Helm chart for Kubernetes
 ## Operator parameters
 
 | Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | operator.controllerManager.affinity | list | `[]` |  |
 | operator.controllerManager.imagePullSecrets[0].name | string | `"maxai-repo-secret"` |  |
 | operator.controllerManager.kubeRbacProxy.args[0] | string | `"--secure-listen-address=0.0.0.0:8443"` |  |
@@ -83,6 +84,7 @@ A Helm chart for Kubernetes
 ## Backend Parameters
 
 | Key | Type | Default | Description |
+|-----|------|---------|-------------|
 | spec.backend.affinity | object | `{}` |  |
 | spec.backend.allowPodLogReading | bool | `true` |  |
 | spec.backend.annotations | object | `{}` |  |
