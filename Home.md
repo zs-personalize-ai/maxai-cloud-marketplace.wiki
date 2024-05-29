@@ -3,8 +3,9 @@
 
 
 A Helm chart for Kubernetes
-
-## Values
+## Parameters
+----------------------------------------------------------------------------------------------------------------------------------------------
+## Global parameters
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
@@ -40,6 +41,10 @@ A Helm chart for Kubernetes
 | global.aws.images.ui.pullPolicy | string | `"Always"` |  |
 | global.aws.images.ui.registry | string | `"709825985650.dkr.ecr.us-east-1.amazonaws.com/zs-personalize-ai"` |  |
 | global.aws.images.ui.tag | string | `"v1"` |  |
+
+## Operator parameters
+
+| Key | Type | Default | Description |
 | operator.controllerManager.affinity | list | `[]` |  |
 | operator.controllerManager.imagePullSecrets[0].name | string | `"maxai-repo-secret"` |  |
 | operator.controllerManager.kubeRbacProxy.args[0] | string | `"--secure-listen-address=0.0.0.0:8443"` |  |
@@ -74,6 +79,10 @@ A Helm chart for Kubernetes
 | operator.installHooks | bool | `true` |  |
 | operator.kubernetesClusterDomain | string | `"cluster.local"` |  |
 | operator.rbac.create | bool | `true` |  |
+
+## Backend Parameters
+
+| Key | Type | Default | Description |
 | spec.backend.affinity | object | `{}` |  |
 | spec.backend.allowPodLogReading | bool | `true` |  |
 | spec.backend.annotations | object | `{}` |  |
